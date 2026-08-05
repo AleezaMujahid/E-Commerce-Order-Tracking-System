@@ -1,0 +1,36 @@
+{% extends 'shop/base.html' %}
+
+{% block titile%}Order #{{ order.id}}{% endblock%}
+
+{% block content %}
+    <h1>Order #{{order.id}}</h1>
+    <p>Status: {{ order.get_status_display }}</p>
+    <p>Total Price: ${{ order.total_price }}</p>    
+    <p>created on: {{ order.created_at }}</p>
+
+    <h3>Items</h3>
+    {% if order.items.all %}
+        <ul>
+            {% for item in order.items.all %}
+                <li>{{ item.quantity }} x {{ item.product.name }} - ${{ item.product.price }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No items in this order.</p>
+    {% endif %}
+
+    <p><strong>Total : ${{ order.total_price }}</strong></p>
+
+    {% if order.status == 'cancelled' %}
+        <p>This order has been cancelled.</p>
+    {% elif order.status == 'completed' %}
+        <p>This order has been completed.</p>
+    {% elif order.status == 'processing' %}
+        <p>This order is still being processed.</p>
+    {% else %}
+        <p>This order has been pending.</p>
+    {% endif %}
+
+
+
+{% endblock %}

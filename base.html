@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Order Tracker{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'shop:product-list' %}">Products</a>
+
+    </nav>
+    <hr>
+    
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

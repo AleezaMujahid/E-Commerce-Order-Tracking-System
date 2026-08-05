@@ -1,0 +1,16 @@
+{%extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p>Price: ${{ product.price }}</p>
+    <p>Status: {{ product.stock_status }}</p> 
+
+    {% if product.is_in_stock %}
+        <button>Add to cart</button>
+    {% else %}
+        <p>Out of stock</p>
+    {% endif %}
+{% endblock %}
